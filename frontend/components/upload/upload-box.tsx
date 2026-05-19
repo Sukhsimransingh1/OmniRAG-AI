@@ -162,7 +162,10 @@ export default function UploadBox() {
       {/* FILE INPUT */}
       <div className="flex flex-col lg:flex-row gap-4">
 
-        <label className="flex-1 flex items-center gap-4 px-6 py-5 rounded-2xl bg-white/[0.03] border border-white/10 cursor-pointer hover:border-brand-cyan/30 hover:bg-brand-cyan/[0.03] transition-all duration-300">
+        <label
+          htmlFor="fileUpload"
+          className="flex-1 flex items-center gap-4 px-6 py-5 rounded-2xl bg-white/[0.03] border border-white/10 cursor-pointer hover:border-brand-cyan/30 hover:bg-brand-cyan/[0.03] transition-all duration-300"
+        >
 
           <FileText
             size={22}
@@ -173,14 +176,15 @@ export default function UploadBox() {
             Choose a PDF or text file...
           </span>
 
-          <input
-            type="file"
-            accept=".pdf,.txt"
-            onChange={uploadFile}
-            className="hidden"
-          />
-
         </label>
+
+<input
+  id="fileUpload"
+  type="file"
+  accept=".pdf,.txt"
+  onChange={uploadFile}
+  className="hidden"
+/>
 
         <button
           disabled={loading}
