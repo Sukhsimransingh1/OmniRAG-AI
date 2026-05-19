@@ -21,6 +21,7 @@ export default function UploadBox() {
 
   const [loading, setLoading] =
     useState(false);
+
   const [uploadSuccess, setUploadSuccess] =
     useState(false);
 
@@ -39,6 +40,11 @@ export default function UploadBox() {
     setLoading(true);
 
     try {
+
+      console.log(
+        "Uploading to:",
+        `${process.env.NEXT_PUBLIC_API_URL}/upload/`
+      );
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/upload/`,
@@ -75,7 +81,9 @@ export default function UploadBox() {
       ) {
         detectedType = "TECHNICAL";
       }
+
       setUploadSuccess(true);
+
       setUploadedFiles((prev) => [
         ...prev,
         {
@@ -178,15 +186,20 @@ export default function UploadBox() {
 
         </label>
 
-<input
-  id="fileUpload"
-  type="file"
-  accept=".pdf,.txt"
-  onChange={uploadFile}
-  className="hidden"
-/>
+        <input
+          id="fileUpload"
+          type="file"
+          accept=".pdf,.txt"
+          onChange={uploadFile}
+          className="hidden"
+        />
 
         <button
+          onClick={() =>
+            document
+              .getElementById("fileUpload")
+              ?.click()
+          }
           disabled={loading}
           className="px-10 py-5 rounded-2xl bg-gradient-to-r from-brand-emerald to-brand-cyan text-brand-bg font-bold hover:scale-105 active:scale-95 transition-all duration-300 disabled:opacity-40 shadow-lg shadow-brand-emerald/20"
         >
@@ -212,7 +225,7 @@ export default function UploadBox() {
 
         </div>
 
-)}
+      )}
 
       {/* DOCUMENT LIST */}
       {uploadedFiles.length > 0 && (
